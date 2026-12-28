@@ -5,20 +5,8 @@
   {{- range $sortedMovies -}}
     {{- $title := .title | default "" -}}
     {{- $author := .author | default .director | default "" -}}
-    {{- $image := .image | default "" -}}
     <article class="movie-card">
-      <div class="movie-poster-wrap">
-        {{- if ne $image "" -}}
-          <img
-            class="movie-poster"
-            src="{{ relURL (printf "photos/movies/%s" $image) }}"
-            alt="{{ $title }}"
-            loading="lazy"
-          />
-        {{- else -}}
-          <div class="movie-poster movie-poster-placeholder" aria-hidden="true"></div>
-        {{- end -}}
-      </div>
+      {{ partial "movies/poster.html" . }}
       <h3 class="movie-title">{{ $title }}</h3>
       {{- if ne $author "" -}}
         <p class="movie-author">{{ i18n "movies_author_label" }}: <strong>{{ $author }}</strong></p>

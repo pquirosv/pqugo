@@ -1,0 +1,9 @@
+{{- $tens := site.GetPage "movies" -}}
+{{- $recent := site.GetPage "movies-recent" -}}
+<nav aria-label="{{ i18n "menu_movies" }}">
+  {{ if eq .Page.RelPermalink $tens.RelPermalink }}
+    <strong aria-current="page">{{ i18n "movies_tens" }}</strong> | <a href="{{ $recent.RelPermalink }}">{{ $recent.Title }}</a>
+  {{ else }}
+    <a href="{{ $tens.RelPermalink }}">{{ i18n "movies_tens" }}</a> | <strong aria-current="page">{{ $recent.Title }}</strong>
+  {{ end }}
+</nav>

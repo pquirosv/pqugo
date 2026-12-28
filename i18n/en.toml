@@ -133,6 +133,9 @@ other = "Article"
 [books_all_with_tab_empty]
 other = "No books with tags are available yet."
 
+[movies_tens]
+other = "My 10/10s"
+
 [movies_empty_all]
 other = "No movies are available yet."
 

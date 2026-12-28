@@ -139,6 +139,9 @@ other = "Artículo"
 [books_all_with_tab_empty]
 other = "Todavía no hay libros con tags cargados."
 
+[movies_tens]
+other = "Mis dieces"
+
 [movies_empty_all]
 other = "Todavía no hay películas cargadas."
 

@@ -414,6 +414,40 @@ audio {
     border: 1px dashed var(--color-muted);
 }
 
+.movie-link {
+    margin-bottom: 16px;
+}
+
+.movie-rated-poster {
+    position: relative;
+}
+
+.movie-rating {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: #000;
+    color: #ff4040;
+    font: bold 18px/1 sans-serif;
+}
+
+.movie-rating:is([data-rating="5"], [data-rating="6"]) {
+    color: #ff9900;
+}
+
+.movie-rating:is([data-rating="7"], [data-rating="8"]) {
+    color: #d4f000;
+}
+
+.movie-rating:is([data-rating="9"], [data-rating="10"]) {
+    color: #00ff00;
+}
+
 .movie-title {
     font-size: 0.9rem;
     margin: 8px 0 2px;

@@ -1,0 +1,16 @@
+{{- $locale := cond (eq site.Language.Lang "en") "us" "es" -}}
+<div class="movies-grid">
+  {{ range site.Data.movies.recent }}
+    <article class="movie-card">
+      <a class="movie-link" href="https://www.filmaffinity.com/{{ $locale }}/film{{ .id }}.html" target="_blank" rel="noopener">
+        <div class="movie-rated-poster">
+          {{ partial "movies/poster.html" (dict "image" .image "title" .original_title) }}
+          <span class="movie-rating" data-rating="{{ .rating }}">{{ .rating }}</span>
+        </div>
+      </a>
+      <h3 class="movie-title">{{ .original_title }}</h3>
+    </article>
+  {{ else }}
+    <p>{{ i18n "movies_empty_all" }}</p>
+  {{ end }}
+</div>
